@@ -1,6 +1,8 @@
 # Stonefish_BlueROV2 ROS2
 Simulaton of Blue Robtics BlueROV2 platform in Stonefish simulator with python plugin to attach the simulator to ArduSub SITL (Software-in-the-loop) in ROS2
 
+Based on [bvibhav/stonefish_bluerov2](https://github.com/bvibhav/stonefish_bluerov2), I found that reproducing this repository caused an issue where the ROV continuously accelerated along the z-axis and kept spinning clockwise. The problem was resolved by updating Stonefish and aligning the 8 Thrusters conf in bluerov2.scn with [VincentGu2000/u0env](https://github.com/VincentGu2000/u0env/).
+
 Tested on:
 - Ubuntu 24.04 with ROS Jazzy.
 
@@ -15,16 +17,16 @@ Requirements:
 Refer to installation at https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debians.html
 
 # Stonefish
-Refer to documentation at https://github.com/patrykcieslak/stonefish for installation. Checkout following brach for scene files compatibilty before building the library. 
+Refer to documentation at https://github.com/patrykcieslak/stonefish for installation. Checkout following version for scene files compatibilty before building the library. 
 
-`git checkout v1.3`
+`latest version`
 
 # Stonefish ROS
 Create a colcon workspace as suggested in ROS2 documentation: https://docs.ros.org/en/foxy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html
 
-Refer to installation instruction at https://github.com/patrykcieslak/stonefish_ros2. Make sure to checkout follwoing branch before building. 
+Refer to installation instruction at https://github.com/patrykcieslak/stonefish_ros2. Make sure to checkout follwoing version before building. 
 
-`git checkout v1.3`
+`latest version == Stonefish`
 
 # Ardupilot SITL
 Refer to this page for setting up Ardupolit SITL: https://ardupilot.org/dev/docs/building-setup-linux.html#building-setup-linux.

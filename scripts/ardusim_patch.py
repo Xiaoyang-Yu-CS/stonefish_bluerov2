@@ -34,7 +34,7 @@ class Patch(Node):
         self.timer = self.create_timer(1/50, self.looper)
 
         if self.namespace=='bluerov2':
-            PORT = 9012
+            PORT = 9002
         elif self.namespace=='blueboat':
             PORT = 9002
 
