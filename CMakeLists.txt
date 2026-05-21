@@ -35,6 +35,8 @@ ament_python_install_package(${PROJECT_NAME})
 # Install Python executables
 install(PROGRAMS
   scripts/ardusim_patch.py
+  scripts/bluerov_controller.py
+  scripts/event_bag_recorder.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -53,6 +55,12 @@ install(DIRECTORY
 # Install data files
 install(DIRECTORY
   data
+  DESTINATION share/${PROJECT_NAME}/
+)
+
+# Install RViz config
+install(DIRECTORY
+  config
   DESTINATION share/${PROJECT_NAME}/
 )
 

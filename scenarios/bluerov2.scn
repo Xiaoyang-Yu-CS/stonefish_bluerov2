@@ -6,6 +6,7 @@
 	</looks>
 
 	<robot name="$(arg vehicle_name)" fixed="false" self_collisions="false">
+		<ros_base_link_transform publish="true"/>
 		<base_link name="base_link" type="compound" physics="submerged">
 			<external_part name="HullBottom" type="model" physics="submerged" buoyant="false">
 				<physical>
@@ -272,6 +273,22 @@
 				<look name="blue"/>
 			</propeller>
 		</actuator>
+
+		<sensor name="EBCCam" type="ebc" rate="5.0">
+			<specs resolution_x="346" resolution_y="260" horizontal_fov="70.0"
+				contrast_threshold_pos="0.28" contrast_threshold_neg="0.28" refractory_period_ns="200"/>
+			<noise contrast_threshold_pos="0.01" contrast_threshold_neg="0.01"/>
+			<origin xyz="0.16 -0.0725 0.25" rpy="0 0 -1.5708"/>
+			<link name="base_link"/>
+			<ros_publisher topic="/$(arg vehicle_name)/event"/>
+		</sensor>
+
+		<sensor name="ebc_rgb" rate="30.0" type="camera">
+			<specs resolution_x="640" resolution_y="480" horizontal_fov="70.0"/>
+			<origin xyz="0.16 -0.0725 0.25" rpy="0 0 -1.5708"/>
+			<link name="base_link"/>
+			<ros_publisher topic="/$(arg vehicle_name)/ebc_rgb"/>
+		</sensor>
 
 		<sensor name="odometry" type="odometry" rate="100.0">
 			<!-- <noise position="0.05" velocity="0.01" angle="0.1" angular_velocity="0.05"/> -->
