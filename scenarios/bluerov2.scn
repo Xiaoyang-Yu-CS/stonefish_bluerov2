@@ -274,21 +274,47 @@
 			</propeller>
 		</actuator>
 
-		<sensor name="EBCCam" type="ebc" rate="5.0">
-			<specs resolution_x="346" resolution_y="260" horizontal_fov="70.0"
-				contrast_threshold_pos="0.28" contrast_threshold_neg="0.28" refractory_period_ns="200"/>
+		<!-- <sensor name="EBCCamleft" type="ebc" rate="10.0">
+			<specs resolution_x="346" resolution_y="260" horizontal_fov="53.0"
+				contrast_threshold_pos="0.28" contrast_threshold_neg="0.28" refractory_period_ns="1000"/>
 			<noise contrast_threshold_pos="0.01" contrast_threshold_neg="0.01"/>
-			<origin xyz="0.16 -0.0725 0.25" rpy="0 0 -1.5708"/>
+			<origin xyz="0.16 -0.0725 0.25" rpy="0 0 1.5708"/>
 			<link name="base_link"/>
-			<ros_publisher topic="/$(arg vehicle_name)/event"/>
-		</sensor>
+			<ros_publisher topic="/$(arg vehicle_name)/event/left"/>
+		</sensor> -->
 
-		<sensor name="ebc_rgb" rate="30.0" type="camera">
-			<specs resolution_x="640" resolution_y="480" horizontal_fov="70.0"/>
+		<!-- <sensor name="EBCCamright" type="ebc" rate="10.0">
+			<specs resolution_x="346" resolution_y="260" horizontal_fov="53.0"
+				contrast_threshold_pos="0.28" contrast_threshold_neg="0.28" refractory_period_ns="1000"/>
+			<noise contrast_threshold_pos="0.01" contrast_threshold_neg="0.01"/>
+			<origin xyz="0.16 0.0725 0.25" rpy="0 0 1.5708"/>
+			<link name="base_link"/>
+			<ros_publisher topic="/$(arg vehicle_name)/event/right"/>
+		</sensor> -->
+
+
+		<!-- <sensor name="ebc_rgb" rate="30.0" type="camera">
+			<specs resolution_x="512" resolution_y="384" horizontal_fov="70.0"/>
 			<origin xyz="0.16 -0.0725 0.25" rpy="0 0 -1.5708"/>
 			<link name="base_link"/>
 			<ros_publisher topic="/$(arg vehicle_name)/ebc_rgb"/>
+		</sensor> -->
+
+		<!-- Stereo pair: downward-facing, DAVIS346-like grayscale -->
+		<sensor name="stereo_left" rate="20.0" type="camera">
+			<specs resolution_x="346" resolution_y="260" horizontal_fov="54.0" format="GRAY8"/>
+			<origin xyz="0.05 -0.061 0.20" rpy="0.0 0.0 1.5708"/>
+			<link name="base_link"/>
+			<ros_publisher topic="/$(arg vehicle_name)/stereo/left"/>
 		</sensor>
+
+		<sensor name="stereo_right" rate="20.0" type="camera">
+			<specs resolution_x="346" resolution_y="260" horizontal_fov="54.0" format="GRAY8"/>
+			<origin xyz="0.05 0.061 0.20" rpy="0.0 0.0 1.5708"/>
+			<link name="base_link"/>
+			<ros_publisher topic="/$(arg vehicle_name)/stereo/right"/>
+		</sensor>
+
 
 		<sensor name="odometry" type="odometry" rate="100.0">
 			<!-- <noise position="0.05" velocity="0.01" angle="0.1" angular_velocity="0.05"/> -->
@@ -306,28 +332,28 @@
 			<ros_publisher topic="/$(arg vehicle_name)/INS"/>
 		</sensor>
 
-		<sensor name="pressure" type="pressure" rate="5.0">
+		<!-- <sensor name="pressure" type="pressure" rate="5.0">
 			<link name="base_link"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 			<noise pressure="5.0"/>
 			<ros_publisher topic="/$(arg vehicle_name)/pressure"/>
-		</sensor>
+		</sensor> -->
 
-		<sensor name="imu_filter" type="imu" rate="20.0">
+		<sensor name="imu_filter" type="imu" rate="200.0">
 			<link name="base_link"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
 			<noise angle="0.000001745" angular_velocity="0.00001745"/>
 			<ros_publisher topic="/$(arg vehicle_name)/imu"/>
 		</sensor>
 
-		<sensor name="gps" type="gps" rate="1.0">
+		<!-- <sensor name="gps" type="gps" rate="1.0">
 			<link name="base_link"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 -0.15"/>
 			<noise ned_position="0.5"/>
 			<ros_publisher topic="/$(arg vehicle_name)/gps"/>
-		</sensor>
+		</sensor> -->
 
-		<sensor name="dvl" type="dvl" rate="5.0">
+		<!-- <sensor name="dvl" type="dvl" rate="5.0">
 			<link name="base_link"/>
 			<origin rpy="3.1416 0.0 0.0" xyz="0.0 0.0 0.0"/>
 			<specs beam_angle="30.0"/>
@@ -335,7 +361,7 @@
 			<noise velocity="0.0015" altitude="0.001"/>
 			<ros_publisher topic="/$(arg vehicle_name)/dvl_sim" 
 						   altitude_topic="/$(arg vehicle_name)/altitude"/>
-		</sensor>
+		</sensor> -->
 
 		<!-- <sensor name="camera_front" type="camera" rate="10.0">
 			<link name="base_link"/>
@@ -358,21 +384,21 @@
 			<ros_publisher topic="/bluerov2/camera_right"/>
 		</sensor> -->
 
-		<sensor name="camera_left" rate="30.0" type="camera">
-			<specs resolution_x="640" resolution_y="480" horizontal_fov="75.0"/>
+		<!-- <sensor name="camera_left" rate="30.0" type="camera">
+			<specs resolution_x="512" resolution_y="384" horizontal_fov="75.0"/>
 			<origin xyz="0.16 -0.0725 0.15" rpy="1.571 0.0 1.571"/>
 			<link name="base_link"/>
 			<ros_publisher topic="/$(arg vehicle_name)/left"/>
-		</sensor>
-		<sensor name="camera_right" rate="30.0" type="camera">
-			<specs resolution_x="640" resolution_y="480" horizontal_fov="75.0" baseline="-60.5"/>
-			<!-- <specs resolution_x="1000" resolution_y="800" horizontal_fov="60.0" baseline="-126.0"/> -->
+		</sensor> -->
+		<!-- <sensor name="camera_right" rate="30.0" type="camera">
+			<specs resolution_x="512" resolution_y="384" horizontal_fov="75.0" baseline="-60.5"/>
+
 			<origin xyz="0.16 0.0725 0.15" rpy="1.571 0.0 1.571"/>
 			<link name="base_link"/>
 			<ros_publisher topic="/$(arg vehicle_name)/right"/>
-		</sensor>
+		</sensor> -->
 
-		<sensor name="multibeam" rate="10.0" type="multibeam">
+		<!-- <sensor name="multibeam" rate="10.0" type="multibeam">
 			<specs fov="90.0" steps="128"/>
 			<range distance_min="0.25" distance_max="50.0"/>
 			<noise distance="0.1"/>
@@ -380,7 +406,7 @@
 			<origin xyz="0.2 0.0 0.2" rpy="0.0 -0.0 0.0"/>
 			<link name="base_link"/>
 			<ros_publisher topic="/$(arg vehicle_name)/multibeam"/>
-		</sensor>
+		</sensor> -->
 
 		<!-- <sensor name="fls" type="fls">
 			<specs beams="256" bins="120" horizontal_fov="90.0" vertical_fov="30.0"/>
@@ -412,8 +438,28 @@
 		<!-- <origin xyz="0.0025 -0.1105 -0.005" rpy="0 -1.5707963268 0"/>
 		<origin xyz="0.0025 0.1105 -0.005" rpy="0 -1.5707963268 0"/> -->
 
+		<!-- BlueROV2 single narrow front-facing subsea light (HDR scene: small bright spot) -->
+		<light name="LightFront" type="spot">
+			<specs radius="0.005" cone_angle="25.0" illuminance="10000.0"/>
+			<color temperature="5500.0"/>
+			<origin xyz="0.18 0.0 0.02" rpy="0.0 0.0 0.0"/>
+			<link name="base_link"/>
+		</light>
+		<!-- <light name="LightLeft" type="spot">
+			<specs radius="0.01" cone_angle="60.0" illuminance="3000.0"/>
+			<color temperature="5500.0"/>
+			<origin xyz="0.18 -0.10 0.02" rpy="0.0 0.0 0.0"/>
+			<link name="base_link"/>
+		</light>
+		<light name="LightRight" type="spot">
+			<specs radius="0.01" cone_angle="60.0" illuminance="3000.0"/>
+			<color temperature="5500.0"/>
+			<origin xyz="0.18 0.10 0.02" rpy="0.0 0.0 0.0"/>
+			<link name="base_link"/>
+		</light> -->
+
 		<world_transform xyz="$(arg position)" rpy="$(arg orientation)"/>
-		
+
 		<ros_subscriber thrusters="/$(arg vehicle_name)/setpoint/pwm"/>
 		<!-- <ros_publisher thrusters="/$(arg vehicle_name)/thruster_state"/> -->
 	</robot>

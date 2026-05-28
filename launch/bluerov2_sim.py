@@ -27,11 +27,11 @@ def generate_launch_description():
                 PythonLaunchDescriptionSource(get_package_share_directory('stonefish_ros2') + '/launch/stonefish_simulator.launch.py'),
                 launch_arguments={
                     'simulation_data': get_package_share_directory('stonefish_bluerov2')+'/data/',
-                    'scenario_desc': get_package_share_directory('stonefish_bluerov2')+'/scenarios/bluerov2_test.scn',
-                    'simulation_rate': '100.0',
-                    'window_res_x': '960',
-                    'window_res_y': '1056',
-                    'rendering_quality': 'high',
+                    'scenario_desc': get_package_share_directory('stonefish_bluerov2')+'/scenarios/bluerov2_sim_sea.scn',
+                    'simulation_rate': '200.0',
+                    'window_res_x': '768',
+                    'window_res_y': '512',
+                    'rendering_quality': 'low',
                 }.items()
             )
         ]

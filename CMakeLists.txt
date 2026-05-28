@@ -37,6 +37,8 @@ install(PROGRAMS
   scripts/ardusim_patch.py
   scripts/bluerov_controller.py
   scripts/event_bag_recorder.py
+  scripts/stereo_recorder.py
+  scripts/trajectory_generator.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

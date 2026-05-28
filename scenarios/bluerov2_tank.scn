@@ -8,6 +8,7 @@
 			<particles enabled="true"/>
 			<current type="uniform">
 				<velocity xyz="0.0 0.0 0.0"/>
+				<ros_subscriber velocity="/current/setpoint"/>
 			</current>
 			<current type="jet">
 				<center xyz="0.0 0.0 0.0"/>
@@ -60,7 +61,7 @@
 
 	<!-- OREINTATION  -->
 	<!-- Orientation with north -0.52 -->
-	<!-- <static name="Wavetank" type="model">
+	<static name="Wavetank" type="model">
 		<physical>
 			<mesh filename="wavetank.obj" scale="1.0"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
@@ -69,9 +70,9 @@
 		<look name="tank"/>
 		<world_transform rpy="0.0 0.0 1.57" xyz="0.0 0.0 5.0"/>
 		<world_transform rpy="0.0 0.0 -.52" xyz="0.0 0.0 5.0"/>
-	</static> -->
+	</static>
 
-	<!-- <static name="Wavetank_floor" type="model">
+	<static name="Wavetank_floor" type="model">
 		<physical>
 			<mesh filename="wavetank_floor.obj" scale="1.0"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
@@ -80,7 +81,7 @@
 		<look name="ltgray"/>
 		<world_transform rpy="0.0 0.0 1.57" xyz="0.0 0.0 -1.0"/>
 		<world_transform rpy="0.0 0.0 -.52" xyz="0.0 0.0 -1.0"/>
-	</static> -->
+	</static>
 
 	<include file="$(find stonefish_bluerov2)/scenarios/bluerov2.scn">
 		<arg name="vehicle_name" value="bluerov2"/>
